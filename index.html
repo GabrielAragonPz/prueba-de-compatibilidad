@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prueba de compatibilidad ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffb6c9, #e8a8ff);
+    overflow: hidden;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px #8d397a55;
+}
+
+.heart {
+    font-size: 55px;
+    animation: latido 1s infinite;
+}
+
+@keyframes latido {
+    50% { transform: scale(1.2); }
+}
+
+h1 {
+    color: #e84375;
+    font-size: 27px;
+}
+
+p {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.question {
+    background: #fff0f5;
+    border-radius: 15px;
+    padding: 18px;
+    margin: 22px 0;
+    color: #d6336c;
+    font-weight: bold;
+}
+
+button {
+    border: none;
+    padding: 14px 22px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#yes {
+    background: #ff4d79;
+    color: white;
+}
+
+#yes:hover {
+    background: #e52d61;
+    transform: scale(1.08);
+}
+
+#no {
+    background: #ddd;
+    color: #444;
+    position: relative;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    min-height: 75px;
+    flex-wrap: wrap;
+}
+
+.hidden {
+    display: none;
+}
+
+#result {
+    color: #e84375;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+#noThanks {
+    margin-top: 20px;
+    background: transparent;
+    color: #777;
+    font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">💗</div>
+
+    <h1>PRUEBA DE COMPATIBILIDAD</h1>
+
+    <p>
+        Analizaremos tus respuestas para determinar
+        tu compatibilidad.
+    </p>
+
+    <div class="question">
+        ¿Compartirías tus papitas conmigo,
+        incluso después de decir que no tienes hambre? 🍟
+    </div>
+
+    <button id="continue">
+        ¡CLARO QUE SÍ!
+    </button>
+
+    <div id="proposal" class="hidden">
+
+        <div class="question">
+            ❤️ RESULTADO DE COMPATIBILIDAD ❤️
+            <p>¡Tenemos un 100% de compatibilidad!</p>
+            <h2>¿QUIERES SER MI NOVIO? 💕</h2>
+        </div>
+
+        <div class="buttons">
+            <button id="yes">¡SÍ, OBVIO! ❤️</button>
+            <button id="no">NO 🙈</button>
+        </div>
+
+        <button id="noThanks" class="hidden">
+            No, gracias
+        </button>
+
+    </div>
+
+    <div id="result" class="hidden"></div>
+
+</div>
+
+<script>
+
+const continueBtn = document.getElementById("continue");
+const proposal = document.getElementById("proposal");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const result = document.getElementById("result");
+const noThanks = document.getElementById("noThanks");
+
+continueBtn.addEventListener("click", () => {
+    continueBtn.classList.add("hidden");
+    proposal.classList.remove("hidden");
+});
+
+let attempts = 0;
+
+function moveNo() {
+    if (attempts >= 4) return;
+
+    attempts++;
+
+    noBtn.style.position = "fixed";
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 15;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 15;
+
+    noBtn.style.left = Math.max(15, Math.random() * maxX) + "px";
+    noBtn.style.top = Math.max(15, Math.random() * maxY) + "px";
+
+    if (attempts === 4) {
+        noThanks.classList.remove("hidden");
+    }
+}
+
+noBtn.addEventListener("pointerenter", moveNo);
+
+noBtn.addEventListener("click", () => {
+    result.innerHTML = "😂 ¡Jajaja! Está bien, se respeta tu decisión.";
+    result.classList.remove("hidden");
+    proposal.classList.add("hidden");
+});
+
+noThanks.addEventListener("click", () => {
+    result.innerHTML = "💕 ¡Gracias por responder! Sea cual sea tu respuesta, todo bien.";
+    result.classList.remove("hidden");
+    proposal.classList.add("hidden");
+});
+
+yesBtn.addEventListener("click", () => {
+    proposal.classList.add("hidden");
+
+    result.innerHTML = `
+        🎉 ¡SÍÍÍ! 🎉
+        <br><br>
+        💗 ¡Tenemos una nueva pareja! 💗
+        <br><br>
+        Prometo compartir mis papitas contigo.
+        <br>
+        ❤️❤️❤️
+    `;
+
+    result.classList.remove("hidden");
+});
+
+</script>
+
+</body>
+</html>
