@@ -138,9 +138,8 @@ button {
     <button id="continue">
         ¡CLARO QUE SÍ!
     </button>
-    <button id="continue">
-        ¡CLARO QUE NO!
-    </button>
+    
+    <button id="noPotatoes">NO, NO COMPARTO 😤</button>
     <div id="proposal" class="hidden">
 
         <div class="question">
@@ -227,7 +226,14 @@ yesBtn.addEventListener("click", () => {
 
     result.classList.remove("hidden");
 });
+noPotatoes.addEventListener("click", () => {
+    document.querySelector(".question").innerHTML =
+        "🙅‍♀️ ¡ENTENDIDO! Las papitas son tuyas y se respeta tu decisión. 😂";
 
+    noPotatoes.classList.add("hidden");
+
+    continueBtn.innerHTML = "CONTINUAR CON LA PRUEBA ❤️";
+});
 </script>
 
 </body>
